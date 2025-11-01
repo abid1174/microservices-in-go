@@ -1,0 +1,65 @@
+scalar Time
+
+type Account {
+  id: String!
+  name: String!
+  orders: [Order!]!
+}
+
+type Product {
+  id: String!
+  name: String!
+  description: String!
+  price: Float!
+}
+
+type Order {
+  id: String!
+  product: [OrderedProduct!]!
+  totalPrice: Float!
+  createdAt: Time!
+}
+
+type OrderedProduct {
+  id: String!
+  product: Product!
+  description: String!
+  quantity: Int!
+  price: Float!
+}
+
+input PaginationInput {
+  skip: Int
+  take: Int
+}
+
+input AccountInput {
+  name: String!
+}
+
+input ProductInput {
+  name: String!
+  description: String!
+  price: Float!
+}
+
+input OrderInput {
+  accountId: String!
+  product: [OrderedProductInput!]!
+}
+
+input OrderedProductInput {
+  id: String!
+  quantity: Int!
+}
+
+type Mutation {
+  createAccount(account: AccountInput!): Account
+  createProduct(product: ProductInput!): Product
+  createOrder(order: OrderInput!): Order
+}
+
+type Query {
+  accounts(pagination: PaginationInput, id: String): [Account!]!
+  products(pagination: PaginationInput, query: String, id: String): [Product!]!
+}
